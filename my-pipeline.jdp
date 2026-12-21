@@ -1,0 +1,25 @@
+pipeline {
+    agent any
+    stages { 
+        stage ('PULL-1-STAGE') {
+            steps {
+                git branch: 'master', url: 'https://github.com/nikhilahire00/batch-35-jenkins-repo.git'
+            }
+        }
+        stage ('BUILD-STAGE') {
+            steps {
+                echo "BUILD SUCCESS !"
+            }
+        }
+        stage ('TEST-STAGE') {
+            steps {
+                echo "TEST SUCCESS !"
+            }
+        }
+        stage ('DEPLOY-STAGE') {
+            steps {
+                echo "DEPLOY SUCCESS !"
+            }
+        }
+    }
+}
