@@ -17,14 +17,14 @@ pipeline {
         }
         stage ('TEST-STAGE') {
             steps {
-                dir('backend') {
-                    sh '''
-                        mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-                          -Dsonar.projectKey=student-app \
-                          -Dsonar.projectName=student-app \
-                          -Dsonar.host.url=http://35.154.186.101:9000 \
-                          -Dsonar.token=sqp_7149868a797e7d949b01bf6a888664cf2cab226c
-                    '''
+                withSonarQubeEnv(credentialsId: 'sonar-cred') {
+                    dir('backend') {
+                        sh '''
+                            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                              -Dsonar.projectKey=student-app \
+                              -Dsonar.projectName=student-app
+                        '''
+                    }
                 }
             }
         }
