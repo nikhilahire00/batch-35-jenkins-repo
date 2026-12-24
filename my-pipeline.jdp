@@ -41,10 +41,5 @@ pipeline {
                 echo "DEPLOY SUCCESS !"
             }
         }
-        stage ('DEPLOY-STAGE') {
-             steps {
-                echo "DEPLOY SUCCESS !"
-            }
-        }
     }
 }
